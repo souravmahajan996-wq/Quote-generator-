@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Random Quote</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      max-width: 600px;
+      width: 90%;
+    }
+    h1 {
+      margin: 0 0 20px;
+      font-size: 2em;
+    }
+    blockquote {
+      font-size: 1.5em;
+      font-style: italic;
+      margin: 20px 0;
+      line-height: 1.6;
+    }
+    cite {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      font-style: normal;
+      color: #ffeb3b;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      font-size: 1.1em;
+      background: #fff;
+      color: #667eea;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ffeb3b;
+      transform: scale(1.05);
+    }
+    .loading {
+      color: #ccc;
+      font-style: italic;
+    }
+    footer {
+      margin-top: 30px;
+      font-size: 0.9em;
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Random Quote</h1>
+    <blockquote id="quote">Loading your quote...</blockquote>
+    <cite id="author"></cite>
+    <br/>
+    <button onclick="getQuote()">New Quote</button>
+    <footer>Refresh the page or click button for a new quote!</footer>
+  </div>
+
+  <script>
+    // REPLACE WITH YOUR ACTUAL API KEY FROM https://api-ninjas.com
+    const API_KEY = 'ut3bt9hGhBSt74g8L8G7Ig==Y4cMHjSKDjktTTUQ';  // ← PUT YOUR KEY HERE
+    const API_URL = 'https://api.api-ninjas.com/v1/quotes';
+
+    async function getQuote() {
+      const quoteEl = document.getElementById('quote');
+      const authorEl = document.getElementById('author');
+
+      // Show loading
+      quoteEl.textContent = 'Fetching a wise quote...';
+      authorEl.textContent = '';
+
+      try {
+        const response = await fetch(API_URL, {
+          headers: {
+            'X-Api-Key': API_KEY
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(Error: ${response.status} - Check your API key or rate limits.);
+        }
+
+        const data = await response.json();
+        const { quote, author } = data[0];
+
+        quoteEl.textContent = "${quote}";
+        authorEl.textContent = — ${author};
+      } catch (error) {
+        quoteEl.textContent = 'Oops! Could not load quote.';
+        authorEl.textContent = '';
+        console.error(error);
+      }
+    }
+
+    // Load quote when page loads
+    window.onload = getQuote;
+  </script>
+
+</body>
+</html>
